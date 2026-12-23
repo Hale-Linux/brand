@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Hale"
+            }
+        ],
+        "Id": "HaleSky",
+        "Name": "Hale, sky without the ring",
+        "Name[tr]": "Hale, halkasız gökyüzü"
+    }
+}
