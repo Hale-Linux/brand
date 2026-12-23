@@ -83,13 +83,32 @@ func (s Scene) PaintDeep() *image.RGBA64 {
 	return out
 }
 
+// colors returns the function that gives the colour of every point, 0 to 255.
+func (s Scene) colors() func(x, y float64) [3]float64 {
+	if s.Mood == Day {
+		return s.day(s.view())
+	}
+	return s.night(s.view())
+}
+
+// Ends returns the average colours of the plain sky at its upper and lower edge, 0 to 1, for screens
+// that can only draw an even gradient.
+func Ends(m Mood) (top, bottom [3]float64) {
+	s := Scene{W: 96, H: 54, Mood: m}
+	color := s.colors()
+	for x := range s.W {
+		a, b := color(float64(x)+.5, .5), color(float64(x)+.5, float64(s.H)-.5)
+		for i := range 3 {
+			top[i] += a[i] / 255 / float64(s.W)
+			bottom[i] += b[i] / 255 / float64(s.W)
+		}
+	}
+	return top, bottom
+}
+
 // each calculates every pixel, 0 to 255, and hands it to put.
 func (s Scene) each(put func(x, y int, c [3]float64)) {
-	v := s.view()
-	color := s.night(v)
-	if s.Mood == Day {
-		color = s.day(v)
-	}
+	color := s.colors()
 	var wg sync.WaitGroup
 	rows := make(chan int)
 	for range runtime.NumCPU() {
@@ -125,11 +144,7 @@ func srgb(l [3]float64) [3]float64 {
 // Samples returns the colour at 8 by 6 points and at 8 points on the ring, rounded. They show whether
 // a stored picture was made by this version.
 func (s Scene) Samples() []float64 {
-	v := s.view()
-	color := s.night(v)
-	if s.Mood == Day {
-		color = s.day(v)
-	}
+	v, color := s.view(), s.colors()
 	var out []float64
 	add := func(x, y float64) {
 		for _, c := range color(x, y) {

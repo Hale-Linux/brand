@@ -105,3 +105,13 @@ func TestTextCanBeReadOnTheSky(t *testing.T) {
 		}
 	}
 }
+
+func TestEnds(t *testing.T) {
+	top, bottom := Ends(Night)
+	want := brand.Load().Moods.Night.Sky
+	for i, v := range []uint8{want.R, want.G, want.B} {
+		if math.Abs(top[i]*255-float64(v)) > 5 || bottom[i] <= top[i] {
+			t.Errorf("part %d of the night goes from %.1f to %.1f, the token is %d", i, top[i]*255, bottom[i]*255, v)
+		}
+	}
+}
