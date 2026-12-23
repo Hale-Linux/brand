@@ -1,0 +1,454 @@
+# Which icon names show which drawing: drawing: name name ... {a,b} is written out.
+# The first name is a file, the others are links to it. Battery levels are added by the program.
+
+[Status]
+wifi-0: network-wireless-{0,00} network-wireless-connected-{0,00} network-wireless-{available,disconnected,signal-none} nm-signal-00
+wifi-20: network-wireless-20 network-wireless-connected-{20,25} network-wireless-{signal-weak,acquiring} nm-signal-25
+wifi-40: network-wireless-40 network-wireless-connected-{40,50} network-wireless-signal-ok nm-signal-50
+wifi-60: network-wireless-60 network-wireless-connected-60 network-wireless-signal-good nm-signal-75
+wifi-80: network-wireless network-wireless-{80,100,on,signal-excellent} network-wireless-connected-{75,80,100} nm-signal-100 preferences-system-network-wireless
+wifi-off: network-wireless-off
+wifi-hotspot: network-wireless-hotspot
+wifi-0-lock: network-wireless-{0,00}-locked
+wifi-20-lock: network-wireless-20-locked
+wifi-40-lock: network-wireless-40-locked
+wifi-60-lock: network-wireless-60-locked
+wifi-80-lock: network-wireless-{80,100}-locked
+wifi-0-limited: network-wireless-0-limited
+wifi-20-limited: network-wireless-20-limited
+wifi-40-limited: network-wireless-40-limited
+wifi-60-limited: network-wireless-60-limited
+wifi-80-limited: network-wireless-{80,100}-limited network-limited
+wired: network-wired-activated network-wired nm-device-wired network-rj45-female network-card
+wired-idle: network-wired-available
+wired-off: network-wired-{disconnected,unavailable}
+wired-limited: network-wired-activated-limited
+wired-lock: network-wired-activated-locked
+mobile-0: network-mobile-0 network-mobile-available
+mobile-20: network-mobile-20
+mobile-40: network-mobile-40
+mobile-60: network-mobile-60
+mobile-80: network-mobile-80
+mobile-100: network-mobile-{100,on}
+mobile-off: network-mobile-off auth-sim-missing
+plane: network-flightmode-on flightmode-on
+plane-off: network-flightmode-off flightmode-off
+globe-off: network-{offline,unavailable} nm-no-connection
+bluetooth-on: network-bluetooth-activated
+bluetooth-off: network-bluetooth-inactive preferences-system-bluetooth-inactive
+speaker-off: audio-volume-muted audio-off player-volume-muted
+speaker-low: audio-volume-low
+speaker-medium: audio-volume-medium
+speaker-high: audio-volume-high audio-{on,ready} player-volume
+speaker-warning: audio-volume-high-warning
+speaker-danger: audio-volume-high-danger
+mic: mic-ready
+mic-low: microphone-sensitivity-low
+mic-medium: microphone-sensitivity-medium
+mic-high: microphone-sensitivity-high mic-on
+mic-off: microphone-sensitivity-muted mic-off
+battery-missing: battery-missing
+leaf: battery-profile-powersave
+gauge-middle: battery-profile-balanced speedometer
+gauge-high: battery-profile-performance
+moon-warm: redshift-status-on
+moon-off: redshift-status-off
+sun: redshift-status-day brightness-high
+key-light: input-keyboard-brightness
+cup: system-suspend-inhibited
+cup-off: system-suspend-uninhibited
+bell-new: notification-active notifications-new
+bell: notification-inactive notifications notification-progress-inactive notification-empty
+bell-off: notifications-disabled notification-disabled
+update-none: update-none software-updates-inactive kpackagekit-inactive
+update: update-low update-medium software-updates-{updates,additional,release} kpackagekit-updates
+update-urgent: update-high software-updates-{important,security} kpackagekit-{important,security}
+refresh: update-busy state-sync
+offline: state-offline
+printer-error: printer-{error,warning}
+screen-shared: screen-shared-active
+webcam: camera-{on,ready} video-on
+webcam-off: camera-off video-off
+touchpad: input-touchpad-on touchpad_enabled
+touchpad-off: input-touchpad-off touchpad_disabled
+keyboard-screen: input-keyboard-virtual-{on,show}
+keyboard-screen-off: input-keyboard-virtual-{off,hide}
+input-method: keyboard-layout
+caps: input-caps-on
+location: mark-location location
+information: info dialog-information data-information state-information showinfo help-hint messagebox_info
+warning: dialog-warning data-warning state-warning messagebox_warning
+success: dialog-positive data-success state-ok
+failed: dialog-error data-error state-error script-error messagebox_critical
+waiting: dialog-question data-question question
+key: dialog-password dialog-cancel-password system-user-prompt
+shield-ok: security-high firewall-applet
+shield: security-medium firewall-applet-shields_up
+shield-warning: security-low firewall-applet-{error,panic}
+star-full: starred rating
+star: non-starred rating-unrated
+star-half: semi-starred rating-half
+check: task-complete
+history: appointment-{recurring,soon} task-recurring
+bell: appointment-reminder task-reminder
+clock-off: appointment-missed
+user: user-{available,online,idle}
+moon: user-{away,away-extended}
+forbidden: user-busy action-unavailable
+offline: user-{offline,invisible}
+call: call-incoming call-outgoing call-start
+cross: call-missed call-stop
+mail: mail-unread mail-unread-new
+thermometer: temperature-{cold,normal,warm} sensors-temperature
+play: media-playback-playing
+pause: media-playback-paused state-pause
+stop: media-playback-stopped
+download: state-download install
+trash: uninstall
+page-question: image-missing paint-unknown
+rotate-right: rotation-allowed
+lock: rotation-locked-{landscape,portrait}
+
+[Devices]
+bluetooth: network-bluetooth bluetooth
+wifi-80: network-wireless-bluetooth
+shield-key: network-vpn
+modem: network-modem router
+nfc: network-nfc
+nfc-off: network-nfc-inactive
+headphones: audio-headphones audio-headphones-bluetooth
+headset: audio-headset audio-headset-bluetooth hands-free
+speakers: audio-speakers audio-speakers-bluetooth hifi audio-radio radio
+sound-card: audio-card audio-card-bluetooth
+mic: audio-input-microphone
+battery-100: battery-ups battery
+drive-usb: drive-removable-media-usb-pendrive drive-removable-media-usb device-notifier media-flash media-flash-memory-stick media-flash-smart-media
+drive: drive-harddisk drive drive-harddisk-{root,encrypted,usb} drive-removable-media drive-{multidisk,multipartition,partition} preferences-smart-status
+disc: drive-optical media-optical media-optical-{audio,blu-ray,data,dvd,mixed-cd,recordable,video} media-write-{cd,dvd} media-album-cover gtk-cdrom
+card: media-flash-sd-mmc auth-sim
+floppy: media-floppy gtk-floppy
+camera: camera-photo camera-video
+webcam: camera-web
+monitor: computer video-display monitor portable video-card-inactive
+laptop: computer-laptop computer-symbolic-laptop
+television: video-television tv
+keyboard: input-keyboard keyboard-enter
+keyboard-screen: input-keyboard-virtual
+mouse: input-mouse
+gamepad: input-gamepad input-gaming
+touchpad: input-touchpad
+tablet: tablet input-touchscreen
+tablet-pen: input-tablet
+phone: phone smartphone phone-apple-iphone
+printer: printer printer-laser cups cupsprinter
+scanner: scanner
+processor: cpu
+memory: memory
+remote: input-tvremote
+sun: video-display-brightness
+thermometer: device-sensor
+
+[Places]
+folder: folder inode-directory folder-{black,blue,brown,cyan,green,grey,magenta,orange,red,violet,yellow} stock_folder folder-root
+folder-new: folder-new folder-add
+folder-open: folder-open document-open-folder folder-drag-accept
+folder-documents: folder-documents folder-{text,txt,notes,book,library,table,presentation,print}
+folder-download: folder-download folder-downloads
+folder-music: folder-music folder-sound folder-podcast library-music
+folder-pictures: folder-pictures folder-{picture,image,images,image-people,drawing,paint,design}
+folder-videos: folder-videos folder-video
+folder-public: folder-public folder-publicshare folder-activities
+folder-templates: folder-templates
+folder-desktop: folder-desktop
+folder-favorite: folder-favorites folder-{bookmark,important}
+folder-recent: folder-recent folder-{temp,log}
+folder-network: folder-network folder-remote folder-html folder_html
+folder-locked: folder-locked folder-{encrypted,unlocked,decrypted}
+folder-cloud: folder-cloud folder-{gdrive,onedrive,dropbox,owncloud}
+folder-code: folder-development folder-{git,script,build,java,docker,database}
+folder-games: folder-games
+home: user-home go-home folder-home
+monitor: user-desktop desktop
+trash: user-trash
+trash-full: user-trash-full folder-trash
+star: favorites
+workgroup: network-workgroup
+globe: internet-services
+server: network-server server-database certificate-server repository network-server-database
+user: user-identity user 
+mail: mail-message mail-folder-inbox mail-folder-outbox mail-folder-sent
+hale: start-here-kde start-here-kde-plasma start-here distributor-logo distributor-logo-hale hale plasma kde kde-frameworks
+
+[MimeTypes]
+page: text-x-generic unknown application-octet-stream none
+page-text: text-plain text-rtf application-rtf text-markdown text-x-readme text-x-log text-x-changelog text-x-authors text-x-copying text-x-install text-x-tex x-office-document application-msword application-vnd.ms-word application-vnd.openxmlformats-officedocument.wordprocessingml.{document,template} application-vnd.oasis.opendocument.{text,text-template,text-master,text-web} application-vnd.stardivision.writer application-vnd.sun.xml.writer application-x-abiword application-vnd.wordperfect text-x-nfo
+page-table: x-office-spreadsheet application-vnd.ms-excel application-vnd.openxmlformats-officedocument.spreadsheetml.{sheet,template} application-vnd.oasis.opendocument.{spreadsheet,spreadsheet-template} application-vnd.stardivision.calc application-vnd.sun.xml.calc text-csv text-tab-separated-values text-spreadsheet
+page-slides: x-office-presentation application-vnd.ms-powerpoint application-vnd.openxmlformats-officedocument.presentationml.{presentation,slideshow,template} application-vnd.oasis.opendocument.{presentation,presentation-template,chart} application-vnd.stardivision.impress application-vnd.sun.xml.impress
+page-pdf: application-pdf application-postscript image-x-eps application-x-gzpdf application-x-bzpdf application-vnd.djvu image-vnd.djvu application-oxps application-vnd.ms-xpsdocument application-x-dvi application-epub+zip application-x-mobipocket-ebook application-x-fictionbook+xml application-vnd.comicbook+zip application-vnd.comicbook-rar application-x-cb{r,z,t}
+page-picture: image-x-generic image-{jpeg,png,gif,bmp,tiff,webp,avif,heif,heic,jxl,svg+xml,svg+xml-compressed,vnd.microsoft.icon,x-icon,x-xcf,x-krita,x-psd,vnd.adobe.photoshop,x-adobe-dng,x-tga,x-portable-pixmap,x-xbitmap,x-xpixmap,x-compressed-xcf,x-raw} application-x-krita x-office-drawing application-vnd.oasis.opendocument.{graphics,image}
+page-music: audio-x-generic audio-{mpeg,mp4,flac,ogg,x-vorbis+ogg,x-opus+ogg,x-wav,x-flac,aac,midi,x-aiff,x-mpegurl,x-scpls,x-ms-wma,x-matroska,vnd.wave} audio-x-flac+ogg
+page-video: video-x-generic video-{mp4,mpeg,webm,ogg,quicktime,x-matroska,x-msvideo,x-ms-wmv,x-flv,3gpp,x-theora+ogg,vnd.avi} application-x-subrip text-x-ssa application-vnd.rn-realmedia
+page-archive: application-zip package-x-generic application-x-{archive,tar,compressed-tar,bzip-compressed-tar,bzip2-compressed-tar,xz-compressed-tar,lzma-compressed-tar,zstd-compressed-tar,gzip,bzip,bzip2,xz,lzma,lz4,7z-compressed,rar,lha,arj,ace,cpio,zip-compressed-fb2,cd-image-gz} application-{gzip,zstd,vnd.rar,x-lzop,vnd.ms-cab-compressed,java-archive,x-java-archive}
+package: application-x-rpm application-x-{source-rpm,deb,flatpak,flatpakref,flatpakrepo,snap,ms-dos-executable} application-vnd.{flatpak,flatpak.ref,flatpak.repo,appimage,debian.binary-package,android.package-archive,snap} application-x-appimage application-x-iso9660-appimage
+disc-image: application-x-cd-image application-x-{raw-disk-image,iso,iso9660-image,qemu-disk,virtualbox-vdi,virtualbox-vmdk} application-vnd.efi.{iso,img} media-image
+page-code: text-x-script text-x-{c++src,c++hdr,csrc,chdr,c,c++,go,rust,python,python3,java,kotlin,scala,ruby,perl,lua,haskell,csharp,vala,cmake,makefile,meson,qml,qrc,sql,css,scss,sass,typescript,diff,patch,dart,swift,groovy,pascal,objcsrc,r,erlang,elixir,nim,zig,php,dockerfile} text-css text-javascript text-x-javascript application-javascript application-x-{php,ruby,perl,python-bytecode,yaml,docbook+xml} application-{json,xml,toml,yaml,sql,typescript,schema+json,ld+json} text-xml text-x-xslfo
+page-program: application-x-executable application-x-{sharedlib,shellscript,object,core,desktop,pie-executable,elf} text-x-shellscript application-x-executable-script sharedlib
+page-web: text-html application-xhtml+xml text-x-html application-x-mswinurl application-x-mimearchive application-rss+xml application-atom+xml text-wiki
+page-font: font-x-generic application-x-font-{ttf,otf,type1,bdf,pcf,afm} font-{ttf,otf,woff,woff2,collection}
+page-key: application-pkcs8 application-pgp-{encrypted,signature,keys} application-pkcs7-{mime,signature} application-pkcs{10,12,7} application-x-x509-ca-cert application-certificate application-x-kwallet
+page-info: application-x-info text-x-credits
+database: application-x-sqlite3 application-vnd.sqlite3 application-x-sqlite2 application-vnd.oasis.opendocument.database application-x-msaccess
+calendar: text-calendar x-office-calendar application-ics
+app-contacts: text-vcard x-office-address-book text-x-vcard
+mail: message-rfc822 message application-mbox application-vnd.ms-outlook message-x-gnu-rmail
+page-question: application-x-zerosize application-x-trash
+
+[Applications]
+folder: system-file-manager org.kde.dolphin dolphin file-manager Thunar org.gnome.Nautilus
+app-browser: internet-web-browser web-browser firefox org.mozilla.firefox firefox-default
+app-text: accessories-text-editor kwrite org.kde.kwrite kate org.kde.kate
+app-pictures: gwenview org.kde.gwenview graphics-viewer image-viewer applications-graphics
+app-documents: okular org.kde.okular graphics-viewer-document document-viewer
+app-calculator: accessories-calculator kcalc org.kde.kcalc
+app-terminal: utilities-terminal Alacritty org.kde.konsole konsole terminal yakuake
+app-archive: ark org.kde.ark utilities-file-archiver archive-manager
+app-software: plasmadiscover org.kde.discover muondiscover system-software-install
+app-settings: systemsettings preferences-system org.kde.systemsettings breeze-settings
+app-monitor: utilities-system-monitor org.kde.plasma-systemmonitor ksysguardd org.kde.ksysguard view-process-system utilities-energy-monitor
+app-partition: partitionmanager org.kde.partitionmanager filelight org.kde.filelight gparted disk-quota
+app-screenshot: spectacle org.kde.spectacle applets-screenshooter accessories-screenshot-tool org.kde.ksnapshot ksnapshot org.xfce.screenshooter
+app-install: hale-installer org.halelinux.Installer org.halelinux.installer calamares system-os-installer
+memo: memo org.halelinux.Memo org.halelinux.memo
+monitor-info: hwinfo org.kde.kinfocenter ktip
+app-wallet: kwalletmanager org.kde.kwalletmanager org.kde.kwalletmanager5 kwalletmanager2
+menu: kmenuedit org.kde.kmenuedit
+clipboard: klipper org.kde.klipper
+app-emoji: preferences-desktop-emoticons org.kde.plasma.emojier face-smile accessories-character-map
+app-font: kfontview preferences-desktop-font-installer org.kde.kfontview
+app-mail: internet-mail kmail org.kde.kmail2 mail-client
+app-calendar: office-calendar korganizer org.kde.korganizer org.kde.merkuro.calendar
+app-contacts: office-address-book kaddressbook
+app-clock: kclock org.kde.kclock clock
+app-music: elisa org.kde.elisa multimedia-audio-player applications-multimedia juk amarok
+app-video: dragonplayer org.kde.dragonplayer multimedia-video-player haruna org.kde.haruna
+app-camera: kamoso org.kde.kamoso
+app-map: map-globe marble org.kde.marble
+app-notes: knotes org.kde.marknote
+app-draw: kolourpaint org.kde.kolourpaint
+app-chat: internet-telephony konversation org.kde.neochat org.kde.konversation
+app-code: applications-development kdevelop org.kde.kdevelop
+app-games: applications-games
+app-scan: skanlite org.kde.skanlite skanpage org.kde.skanpage
+app-remote: krdc org.kde.krdc krfb org.kde.krfb preferences-system-network-remote
+speakers: multimedia-volume-control pavucontrol
+search: kfind org.kde.kfind plasma-search baloo krunner
+help: help-browser system-help khelpcenter org.kde.khelpcenter
+globe: applications-internet konqueror org.kde.falkon falkon knetattach
+shield: firewall-config preferences-system-firewall
+page-text: applications-office words office-report
+prompt: system-run xorg wayland
+app-settings: applications-system
+puzzle: applications-other extension plugins
+grid: applications-all view-app-grid applications-utilities launcher
+person-round: applications-education-language
+star: applications-featured
+library: applications-education
+flag: applications-science
+tag: applications-engineering
+
+[Categories]
+sliders: preferences-desktop preferences-other settings-configure
+monitor: preferences-desktop-display preferences-desktop-display-randr preferences-desktop-display-color
+speaker-high: preferences-desktop-sound emblem-music
+bell: preferences-desktop-notification preferences-desktop-notification-bell
+keyboard: preferences-desktop-keyboard
+input-method: preferences-desktop-keyboard-layout preferences-desktop-input-method
+prompt: preferences-desktop-keyboard-shortcut configure-shortcuts
+mouse: preferences-desktop-mouse preferences-desktop-peripherals
+touchpad: preferences-desktop-touchpad
+tablet: preferences-desktop-touchscreen
+tablet-pen: preferences-desktop-tablet
+gamepad: preferences-desktop-gaming
+pointer: preferences-desktop-cursors cursor-arrow
+translate: preferences-desktop-locale languages set-language translate
+page-font: preferences-desktop-font preferences-desktop-fonts
+icons: preferences-desktop-icons
+palette: preferences-desktop-color color-management color-profile preferences-color
+brush: preferences-desktop-theme preferences-desktop-theme-global preferences-desktop-theme-applications draw-brush
+layers: preferences-desktop-plasma-theme preferences-desktop-plasma
+window: preferences-desktop-theme-windowdecorations preferences-system-windows preferences-system-windows-actions window
+app-pictures: preferences-desktop-wallpaper
+history: preferences-system-time player-time
+person-round: preferences-desktop-accessibility accessibility
+windows: preferences-system-tabbox preferences-desktop-activities activities
+desktops: preferences-desktop-virtual virtual-desktops
+wand: preferences-desktop-effects preferences-desktop-animations tools-wizard
+page-program: preferences-desktop-filetype-association
+app-browser: preferences-web-browser-shortcuts
+star: preferences-desktop-default-applications
+search: preferences-desktop-search preferences-desktop-baloo
+people-talk: preferences-desktop-text-to-speech text-speak
+fingerprint: fingerprint-gui fingerprint
+lock: preferences-desktop-user-password preferences-system-login preferences-desktop-screensaver
+user: preferences-desktop-user preferences-online-accounts
+users: preferences-system-users system-users system-user-list
+bluetooth: preferences-system-bluetooth preferences-system-bluetooth-activated preferences-system-bluetooth-battery
+globe: preferences-system-network preferences-system-network-proxy preferences-system-network-sharing
+battery-080: preferences-system-power-management preferences-system-power
+printer: preferences-devices-printer
+shield: preferences-security security preferences-system-privacy
+shield-ok: preferences-security-firewall
+power: preferences-system-session-services preferences-system-splash preferences-system-startup
+moon: preferences-desktop-display-nightcolor
+chart: preferences-desktop-feedback
+
+[Emblems]
+star-full: emblem-favorite
+success: emblem-{checked,default,success,mounted}
+failed: emblem-error
+warning: emblem-{warning,important}
+information: emblem-information
+waiting: emblem-question
+link: emblem-symbolic-link insert-link edit-link
+people-talk: emblem-{shared,system-shared}
+lock: emblem-{locked,encrypted-locked,readonly,private}
+unlock: emblem-{unlocked,encrypted-unlocked}
+forbidden: emblem-{unavailable,unreadable}
+refresh: emblem-synchronizing
+download: emblem-downloads
+page-text: emblem-documents
+mail: emblem-mail
+page-picture: emblem-photos
+page-video: emblem-videos
+
+[Actions]
+power: system-shutdown system-shutdown-update application-exit gtk-quit osd-shutd-screen
+restart: system-reboot system-restart
+refresh: system-reboot-update view-refresh gtk-refresh document-revert edit-reset reload
+moon: system-suspend system-suspend-hibernate sleep
+hibernate: system-hibernate
+lock: system-lock-screen lock object-locked document-encrypt document-encrypted
+unlock: unlock object-unlocked document-decrypt
+log-out: system-log-out
+user-switch: system-switch-user
+download: system-software-update download system-upgrade software-update-available
+floppy: system-save-session document-save gtk-save
+save-as: document-save-as document-save-all
+search: search edit-find system-search file-search edit-find-replace page-zoom
+sliders: configure configure-toolbars gtk-preferences adjustlevels
+help: help-about help-contents help-whatsthis help-contextual documentation
+bug: tools-report-bug
+page-new: document-new window-new-document
+open: document-open document-open-remote gtk-open
+history: document-open-recent view-history clock-applet
+pencil: document-edit edit-entry entry-edit story-editor draw-freehand
+page-edit: document-edit-sign document-edit-sign-encrypt document-sign
+page-info: document-properties gtk-properties
+eye: document-preview view-visible view-preview document-print-preview password-show-on visibility
+eye-off: view-hidden view-visible-off password-show-off hint view-private
+printer: document-print document-page-setup
+upload: upload document-upload
+import: document-import archive-extract
+export: document-export archive-insert
+share: document-share
+send: document-send mail-send mail-sent
+pages: document-multiple edit-duplicate window-duplicate tab-duplicate
+copy: edit-copy
+cut: edit-cut
+clipboard: edit-paste
+undo: edit-undo
+redo: edit-redo
+rename: edit-rename
+trash: edit-delete delete entry-delete edit-delete-remove edit-delete-shred trash-empty edittrash list-remove-all bookmark-remove archive-remove
+backspace: edit-clear edit-clear-all edit-clear-history edit-clear-list edit-clear-locationbar-ltr edit-clear-locationbar-rtl gtk-clear
+select-all: edit-select-all
+forbidden: edit-none edit-select-none
+left: go-previous go-previous-view draw-arrow-back arrow-left-single
+right: go-next go-next-view arrow-right-single
+up: go-up arrow-up-single pan-up
+down: go-down arrow-down-single pan-down
+first: go-first
+last: go-last
+top: go-top
+bottom: go-bottom
+jump: go-jump go-parent-folder
+arrow-left: arrow-left
+arrow-right: arrow-right draw-arrow-forward
+arrow-up: arrow-up
+arrow-down: arrow-down
+plus: list-add gtk-add value-increase
+minus: list-remove value-decrease
+check: dialog-ok dialog-ok-apply checkmark answer-correct dialog-apply gtk-ok gtk-apply
+cross: window-close dialog-close dialog-cancel tab-close view-close document-close gtk-close gtk-cancel
+stop-round: process-stop gtk-stop
+working: process-working view-loading
+minimize: window-minimize
+maximize: window-maximize
+restore: window-restore
+window-new: window-new tab-new
+above: window-keep-above
+below: window-keep-below
+pin: window-pin pin
+pin-off: window-unpin unpin
+windows: view-group preferences-system-windows-effect-presentwindows
+icons: view-list-icons
+compact: view-list-text view-list-compact
+details: view-list-details
+list: view-list view-choose
+tree: view-list-tree
+split: view-split-left-right view-dual
+sidebar: sidebar-show sidebar-collapse-left sidebar-expand-left view-sidetree
+sidebar-right: sidebar-collapse-right sidebar-expand-right
+sort-up: view-sort-ascending sort-name view-sort
+sort-down: view-sort-descending
+filter: view-filter filter preferences-desktop-filter
+calendar: view-calendar view-calendar-day view-calendar-month view-calendar-week view-calendar-holiday change-date appointment-new
+check: view-pim-tasks 
+fullscreen: view-fullscreen
+fullscreen-end: view-restore
+more: view-more overflow-menu view-more-vertical
+more-wide: view-more-horizontal
+menu: application-menu open-menu show-menu
+equalizer: view-media-equalizer
+barcode: view-barcode-qr view-barcode
+desktops: view-pages-overview view-grid
+expand: expand expand-all
+collapse: collapse collapse-all
+zoom-in: zoom-in
+zoom-out: zoom-out
+zoom-one: zoom-original
+fullscreen: zoom-fit-best zoom-fit-page
+play: media-playback-start
+pause: media-playback-pause
+stop: media-playback-stop
+record: media-record
+skip-back: media-skip-backward
+skip-forward: media-skip-forward
+seek-back: media-seek-backward
+seek-forward: media-seek-forward
+eject: media-eject media-mount
+repeat: media-playlist-repeat
+repeat-one: media-playlist-repeat-song
+shuffle: media-playlist-shuffle
+rotate-left: object-rotate-left
+rotate-right: object-rotate-right transform-rotate
+flip: object-flip-horizontal
+move: transform-move edit-move
+resize: transform-scale
+crop: transform-crop
+bookmark: bookmark-new bookmarks bookmark bookmarks-organize
+tag: tag tag-new
+mail: mail-message-new message-new
+attachment: mail-attachment
+dropper: color-picker
+palette: fill-color
+puzzle: get-hot-new-stuff
+code: format-text-code scriptnew
+prompt: dialog-scripts
+plug: network-connect
+plug-off: network-disconnect
+spell: tools-check-spelling
+layers: layer-visible-on
+home: go-home-large
+pie: office-chart-pie
+chart: office-chart-bar office-chart-line
