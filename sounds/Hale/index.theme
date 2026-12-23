@@ -1,0 +1,10 @@
+[Sound Theme]
+Name=Hale
+Comment=Soft strikes on one small bell
+Comment[tr]=Küçük bir çana yumuşak dokunuşlar
+Inherits=freedesktop
+Directories=stereo
+Example=theme-demo
+
+[stereo]
+OutputProfile=stereo
