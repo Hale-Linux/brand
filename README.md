@@ -3,8 +3,27 @@
 A *hale* is the ring of light around the moon or the sun. That ring is the whole identity: the
 logo, the boot screen, the login, the wallpaper and the state of the assistant are the same ring.
 
-`tokens.json` holds every colour, size and time. No other repository may invent its own.
-`make install DESTDIR=…` installs the fonts, the logo, the wallpapers and the sounds.
+`tokens.json` holds every colour, size and time. No other repository may invent its own. Everything
+else here is made from it by one Go program, `hale-brand`.
+
+    make build                  icon themes and plain skies, into build/
+    make check                  formatting, lint, tests; also tells whether generated files are up to date
+    make generate               logo, contact sheets, sounds, wallpapers (needs cjxl and oggenc)
+    make install DESTDIR=…      copies
+
+| installed below `/usr/share`                 | what                                                        |
+|----------------------------------------------|-------------------------------------------------------------|
+| `hale/tokens.json`                           | the tokens                                                  |
+| `hale/logo/`                                 | mark, wordmark and both together as SVG; night, day, one colour |
+| `hale/sky/{night,day}.png`                   | the sky without the ring, for screens that draw their own   |
+| `icons/hicolor/…/hale.*`, `pixmaps/`         | the logo under the names desktops look for (`LOGO=hale`)    |
+| `icons/Hale`, `icons/Hale-dark`              | icon themes for day and night, on top of Breeze             |
+| `sounds/Hale`                                | sound theme                                                 |
+| `wallpapers/Hale`, `wallpapers/HaleSky`      | wallpapers with a day and a night version; the second without the ring |
+| `fonts/schibsted-grotesk`                    | the font of the headings                                    |
+
+Go programs can import `brand` (tokens, contrast), `brand/ring` (the ring in all its states),
+`brand/draw` (paths to pixels), `brand/typeset` (text to paths) and `brand/sky`.
 
 ## The five rules
 
@@ -48,6 +67,19 @@ Turkish and English are written separately, not translated word for word. Say wh
 order it happens: “Kart uyumayacak, bağlantı düşmeyecek”. A button says what it does (“Yeniden
 başlat”, never “Tamam”). An error says what did not happen, why, and what to do next. No exclamation
 marks, no “lütfen”, no jokes, no names of internal parts (say “sistem”, not “haled”).
+
+## Icons
+
+Lines of 1.5 px at 22 px with round ends, on a grid of 24. Lines take the text colour; the accent
+marks the one part that explains the icon, and folders. Weak lines are the unused part (signal bars)
+or the thing that is switched off. A failure is the broken ring, a question the open one. The
+drawings are in `internal/icons/*.txt`, one line each; `sheets/` shows them all.
+
+## Sounds
+
+One small bell, struck softly: once for news, twice and left open for a question, twice and coming
+home when something is done, held by hand when it failed. All tones belong to one family. The
+levels are matched: 7 dB below KDE's own sounds, the volume step far below that.
 
 ## Motion
 
