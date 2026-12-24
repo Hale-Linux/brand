@@ -97,3 +97,7 @@ levels are matched: 7 dB below KDE's own sounds, the volume step far below that.
 Things move only to show a change: a sheet rises from the line (220 ms), the ring closes while a key
 is held (2 s), the heavy part travels while work is going on (3.6 s per turn). Nothing moves at rest,
 and nothing moves when the system asks for reduced motion.
+
+## Licence
+
+GPL-3.0-or-later, see `LICENSE`. The artwork (logo, icons, wallpapers, sounds) is under CC BY-SA 4.0, see `LICENSE-ARTWORK`; the fonts keep their own licence.
