@@ -1,4 +1,6 @@
-// Package icons makes the icon themes Hale and Hale-dark from the tables in this directory.
+// Package icons makes the icon themes from the tables in this directory: Hale and Hale-dark for the
+// desktop, where programs of other people keep their own icons, and on top of them Hale-line and
+// Hale-line-dark, which draw those as lines too.
 //
 // The icons are lines on a grid of 24. Every size has its own files, because the line keeps its weight
 // on the screen while the drawing grows. Programs of KDE paint them with the colours of the scheme in
@@ -25,19 +27,31 @@ type size struct {
 
 var sizes = []size{{16, 8, 18, 1.3}, {22, 19, 27, 1.5}, {32, 28, 47, 1.7}, {64, 48, 1024, 2.4}}
 
-// Theme is one of the two themes.
+// Theme is one of the themes.
 type Theme struct {
 	Name, Inherits, Comment, CommentTR string
 	Mood                               brand.Mood
+	lines                              bool // draws the programs of other people
 }
 
 // Themes lists them: dark is the night, the default.
 func Themes() []Theme {
 	t := brand.Load()
 	return []Theme{
-		{"Hale", "breeze,hicolor", "Lines for the day", "Gündüz için çizgiler", t.Moods.Day},
-		{"Hale-dark", "breeze-dark,hicolor", "Lines for the night", "Gece için çizgiler", t.Moods.Night},
+		{"Hale", "breeze,hicolor", "Lines for the day", "Gündüz için çizgiler", t.Moods.Day, false},
+		{"Hale-dark", "breeze-dark,hicolor", "Lines for the night", "Gece için çizgiler", t.Moods.Night, false},
+		{"Hale-line", "Hale,breeze,hicolor", "Lines for the day, for every program", "Gündüz için çizgiler, bütün uygulamalarda", t.Moods.Day, true},
+		{"Hale-line-dark", "Hale-dark,breeze-dark,hicolor", "Lines for the night, for every program", "Gece için çizgiler, bütün uygulamalarda", t.Moods.Night, true},
 	}
+}
+
+// names are the ones this theme holds.
+func (t Theme) names(all map[string]name) map[string]name {
+	hale, lines := split(all)
+	if t.lines {
+		return lines
+	}
+	return hale
 }
 
 func (t Theme) colors() map[string]brand.Color {
@@ -92,7 +106,7 @@ Name=%s
 Comment=%s
 Comment[tr]=%s
 Inherits=%s
-Example=folder
+Example=%s
 FollowsColorScheme=true
 DesktopDefault=48
 DesktopSizes=16,22,32,48,64,128,256
@@ -108,21 +122,21 @@ DialogDefault=32
 DialogSizes=16,22,32,48,64,128,256
 Directories=%s
 ScaledDirectories=%s
-%s`, t.Name, t.Comment, t.CommentTR, t.Inherits, strings.TrimSuffix(dirs.String(), ","), strings.TrimSuffix(scaled.String(), ","), body.String())
+%s`, t.Name, t.Comment, t.CommentTR, t.Inherits, map[bool]string{false: "folder", true: "system-file-manager"}[t.lines], strings.TrimSuffix(dirs.String(), ","), strings.TrimSuffix(scaled.String(), ","), body.String())
 }
 
-// Generate writes both themes below dir.
+// Generate writes the themes below dir.
 func Generate(dir string) error {
 	all, err := drawings()
 	if err != nil {
 		return err
 	}
-	list, err := names(all)
+	every, err := names(all)
 	if err != nil {
 		return err
 	}
-	used := map[string]bool{}
 	for _, t := range Themes() {
+		list, used := t.names(every), map[string]bool{}
 		d := output.New(dir + "/" + t.Name)
 		for _, n := range slices.Sorted(maps.Keys(list)) {
 			e := list[n]

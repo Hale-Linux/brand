@@ -203,49 +203,28 @@ app-contacts: text-vcard x-office-address-book text-x-vcard
 mail: message-rfc822 message application-mbox application-vnd.ms-outlook message-x-gnu-rmail
 page-question: application-x-zerosize application-x-trash
 
+# Hale's own programs, the groups of the launcher, and parts of the desktop.
 [Applications]
-folder: system-file-manager org.kde.dolphin dolphin file-manager Thunar org.gnome.Nautilus
-app-browser: internet-web-browser web-browser firefox org.mozilla.firefox firefox-default
-app-text: accessories-text-editor kwrite org.kde.kwrite kate org.kde.kate
-app-pictures: gwenview org.kde.gwenview graphics-viewer image-viewer applications-graphics
-app-documents: okular org.kde.okular graphics-viewer-document document-viewer
-app-calculator: accessories-calculator kcalc org.kde.kcalc
-app-terminal: utilities-terminal Alacritty org.kde.konsole konsole terminal yakuake
-app-archive: ark org.kde.ark utilities-file-archiver archive-manager
-app-software: plasmadiscover org.kde.discover muondiscover system-software-install
-app-settings: systemsettings preferences-system org.kde.systemsettings breeze-settings
-app-monitor: utilities-system-monitor org.kde.plasma-systemmonitor ksysguardd org.kde.ksysguard view-process-system utilities-energy-monitor
-app-partition: partitionmanager org.kde.partitionmanager filelight org.kde.filelight gparted disk-quota
-app-screenshot: spectacle org.kde.spectacle applets-screenshooter accessories-screenshot-tool org.kde.ksnapshot ksnapshot org.xfce.screenshooter
-app-install: hale-installer org.halelinux.Installer org.halelinux.installer calamares system-os-installer
+app-pictures: applications-graphics
+app-software: org.halelinux.center
+app-monitor: view-process-system utilities-energy-monitor
+app-partition: disk-quota
+app-install: hale-installer org.halelinux.Installer org.halelinux.installer
 memo: memo org.halelinux.Memo org.halelinux.memo
-monitor-info: hwinfo org.kde.kinfocenter ktip
-app-wallet: kwalletmanager org.kde.kwalletmanager org.kde.kwalletmanager5 kwalletmanager2
-menu: kmenuedit org.kde.kmenuedit
 clipboard: klipper org.kde.klipper
-app-emoji: preferences-desktop-emoticons org.kde.plasma.emojier face-smile accessories-character-map
-app-font: kfontview preferences-desktop-font-installer org.kde.kfontview
-app-mail: internet-mail kmail org.kde.kmail2 mail-client
-app-calendar: office-calendar korganizer org.kde.korganizer org.kde.merkuro.calendar
-app-contacts: office-address-book kaddressbook
-app-clock: kclock org.kde.kclock clock
-app-music: elisa org.kde.elisa multimedia-audio-player applications-multimedia juk amarok
-app-video: dragonplayer org.kde.dragonplayer multimedia-video-player haruna org.kde.haruna
-app-camera: kamoso org.kde.kamoso
-app-map: map-globe marble org.kde.marble
-app-notes: knotes org.kde.marknote
-app-draw: kolourpaint org.kde.kolourpaint
-app-chat: internet-telephony konversation org.kde.neochat org.kde.konversation
-app-code: applications-development kdevelop org.kde.kdevelop
+app-emoji: face-smile preferences-desktop-emoticons org.kde.plasma.emojier
+app-font: preferences-desktop-font-installer
+app-clock: clock
+app-music: applications-multimedia
+app-code: applications-development
 app-games: applications-games
-app-scan: skanlite org.kde.skanlite skanpage org.kde.skanpage
-app-remote: krdc org.kde.krdc krfb org.kde.krfb preferences-system-network-remote
-speakers: multimedia-volume-control pavucontrol
-search: kfind org.kde.kfind plasma-search baloo krunner
-help: help-browser system-help khelpcenter org.kde.khelpcenter
-globe: applications-internet konqueror org.kde.falkon falkon knetattach
-shield: firewall-config preferences-system-firewall
-page-text: applications-office words office-report
+app-remote: preferences-system-network-remote
+speakers: multimedia-volume-control
+search: plasma-search baloo krunner
+help: system-help
+globe: applications-internet
+shield: preferences-system-firewall
+page-text: applications-office
 prompt: system-run xorg wayland
 app-settings: applications-system
 puzzle: applications-other extension plugins
@@ -255,6 +234,48 @@ star: applications-featured
 library: applications-education
 flag: applications-science
 tag: applications-engineering
+
+# Programs of other people. They keep their own icon; only Hale-line and Hale-line-dark draw them.
+[Lines]
+folder: system-file-manager org.kde.dolphin dolphin file-manager Thunar org.gnome.Nautilus
+app-browser: internet-web-browser web-browser firefox org.mozilla.firefox firefox-default
+app-text: accessories-text-editor kwrite org.kde.kwrite kate org.kde.kate
+app-pictures: gwenview org.kde.gwenview graphics-viewer image-viewer
+app-documents: okular org.kde.okular graphics-viewer-document document-viewer
+app-calculator: accessories-calculator kcalc org.kde.kcalc
+app-terminal: utilities-terminal Alacritty org.kde.konsole konsole terminal yakuake
+app-archive: ark org.kde.ark utilities-file-archiver archive-manager
+app-software: plasmadiscover org.kde.discover muondiscover system-software-install
+app-settings: systemsettings preferences-system org.kde.systemsettings breeze-settings
+app-monitor: utilities-system-monitor org.kde.plasma-systemmonitor ksysguardd org.kde.ksysguard
+app-partition: partitionmanager org.kde.partitionmanager filelight org.kde.filelight gparted
+app-screenshot: spectacle org.kde.spectacle applets-screenshooter accessories-screenshot-tool org.kde.ksnapshot ksnapshot org.xfce.screenshooter
+app-install: calamares system-os-installer
+monitor-info: hwinfo org.kde.kinfocenter ktip
+app-wallet: kwalletmanager org.kde.kwalletmanager org.kde.kwalletmanager5 kwalletmanager2
+menu: kmenuedit org.kde.kmenuedit
+app-emoji: accessories-character-map
+app-font: kfontview org.kde.kfontview
+app-mail: internet-mail kmail org.kde.kmail2 mail-client
+app-calendar: office-calendar korganizer org.kde.korganizer org.kde.merkuro.calendar
+app-contacts: office-address-book kaddressbook
+app-clock: kclock org.kde.kclock
+app-music: elisa org.kde.elisa multimedia-audio-player juk amarok
+app-video: dragonplayer org.kde.dragonplayer multimedia-video-player haruna org.kde.haruna
+app-camera: kamoso org.kde.kamoso
+app-map: map-globe marble org.kde.marble
+app-notes: knotes org.kde.marknote
+app-draw: kolourpaint org.kde.kolourpaint
+app-chat: internet-telephony konversation org.kde.neochat org.kde.konversation
+app-code: kdevelop org.kde.kdevelop
+app-scan: skanlite org.kde.skanlite skanpage org.kde.skanpage
+app-remote: krdc org.kde.krdc krfb org.kde.krfb
+speakers: pavucontrol
+search: kfind org.kde.kfind
+help: help-browser khelpcenter org.kde.khelpcenter
+globe: konqueror org.kde.falkon falkon knetattach
+shield: firewall-config
+page-text: words office-report
 
 [Categories]
 sliders: preferences-desktop preferences-other settings-configure

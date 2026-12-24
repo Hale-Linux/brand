@@ -12,7 +12,7 @@ import (
 	"github.com/Hale-Linux/brand/typeset"
 )
 
-// GenerateSheets writes one contact sheet for each mood.
+// GenerateSheets writes one contact sheet for each theme.
 func GenerateSheets(dir string) error {
 	d := output.New(dir)
 	for _, t := range Themes() {
@@ -37,10 +37,11 @@ func (t Theme) Sheet() (*image.NRGBA, error) {
 	if err != nil {
 		return nil, err
 	}
-	list, err := names(all)
+	every, err := names(all)
 	if err != nil {
 		return nil, err
 	}
+	list := t.names(every)
 	groups := map[string][]string{}
 	shown := map[string]bool{}
 	order := []string{"Status", "Devices", "Places", "MimeTypes", "Applications", "Actions", "Categories", "Emblems"}

@@ -19,6 +19,7 @@ else here is made from it by one Go program, `hale-brand`.
 | `hale/avatars/`                              | 16 pictures a person can choose for themselves, 512x512, and `index.json` with their order and names |
 | `icons/hicolor/…/hale.*`, `pixmaps/`         | the logo under the names desktops look for (`LOGO=hale`)    |
 | `icons/Hale`, `icons/Hale-dark`              | icon themes for day and night, on top of Breeze             |
+| `icons/Hale-line`, `icons/Hale-line-dark`    | the same with lines for the programs of others as well      |
 | `sounds/Hale`                                | sound theme                                                 |
 | `wallpapers/Hale`, `wallpapers/HaleSky`      | wallpapers with a day and a night version; the second without the ring |
 | `wallpapers/Hale{Eclipse,Sea,Ridges,Trails,Frost}` | five more pictures to choose from, each by night and by day |
@@ -76,6 +77,14 @@ Lines of 1.5 px at 22 px with round ends, on a grid of 24. Lines take the text c
 marks the one part that explains the icon, and folders. Weak lines are the unused part (signal bars)
 or the thing that is switched off. A failure is the broken ring, a question the open one. The
 drawings are in `internal/icons/*.txt`, one line each; `sheets/` shows them all.
+
+Programs of other people keep the icon their makers gave them: `Hale` and `Hale-dark` have none for
+them, so the one of the program or of Breeze is shown. They draw places, files, devices, actions,
+states, settings, the parts of the desktop and Hale's own programs. Whoever wants lines everywhere
+chooses `Hale-line` or `Hale-line-dark`; these hold only the programs of others (`[Lines]` in
+`names.txt`) and take everything else from the normal ones. KDE also tries shorter names inside a theme
+before it asks the next one, so `preferences-system` would answer for `preferences-system-time`; the
+tests see to it that neither pair hides an icon this way and that each program has an icon somewhere.
 
 ## Sounds
 

@@ -39,7 +39,7 @@ install:
 	install -d $(share)/wallpapers $(share)/icons $(share)/sounds
 	cp -r --no-preserve=ownership sounds/Hale $(share)/sounds/
 	cp -r --no-preserve=ownership $(wildcard wallpapers/Hale*) $(share)/wallpapers/
-	cp -r --no-preserve=ownership build/icons/Hale build/icons/Hale-dark $(share)/icons/
+	cp -r --no-preserve=ownership build/icons/Hale* $(share)/icons/
 
 clean:
 	rm -rf build

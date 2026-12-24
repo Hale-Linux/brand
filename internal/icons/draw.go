@@ -199,7 +199,10 @@ func shift(parts []part, x, y float64) []part {
 }
 
 // name is one icon name: the drawing it shows and where it belongs.
-type name struct{ drawing, context, first string }
+type name struct {
+	drawing, context, first string
+	line                    bool // only for whoever chooses lines for all programs
+}
 
 // contexts and their directories.
 var contexts = map[string]string{
@@ -214,7 +217,7 @@ func names(known map[string][]part) (map[string]name, error) {
 		return nil, err
 	}
 	out := map[string]name{}
-	context := ""
+	context, line := "", false
 	first := map[string]string{} // context and drawing to the file that holds it
 	add := func(n, drawing string) error {
 		if known[drawing] == nil {
@@ -223,26 +226,29 @@ func names(known map[string][]part) (map[string]name, error) {
 		if old, twice := out[n]; twice {
 			return fmt.Errorf("%s is named twice, for %s and %s", n, old.drawing, drawing)
 		}
-		key := context + "/" + drawing
+		key := fmt.Sprint(context, "/", drawing, line) // no link leads from one theme into another
 		if first[key] == "" {
 			first[key] = n
 		}
-		out[n] = name{drawing, context, first[key]}
+		out[n] = name{drawing, context, first[key], line}
 		return nil
 	}
-	for i, line := range strings.Split(string(b), "\n") {
-		line = strings.TrimSpace(line)
+	for i, text := range strings.Split(string(b), "\n") {
+		text = strings.TrimSpace(text)
 		switch {
-		case line == "" || line[0] == '#':
+		case text == "" || text[0] == '#':
 			continue
-		case line[0] == '[':
-			context = strings.Trim(line, "[]")
+		case text[0] == '[':
+			context = strings.Trim(text, "[]")
+			if line = context == "Lines"; line {
+				context = "Applications"
+			}
 			if contexts[context] == "" {
 				return nil, fmt.Errorf("names.txt:%d: unknown context %q", i+1, context)
 			}
 			continue
 		}
-		drawing, list, ok := strings.Cut(line, ":")
+		drawing, list, ok := strings.Cut(text, ":")
 		if !ok {
 			return nil, fmt.Errorf("names.txt:%d: no colon", i+1)
 		}
@@ -254,7 +260,7 @@ func names(known map[string][]part) (map[string]name, error) {
 			}
 		}
 	}
-	context = "Status"
+	context, line = "Status", false
 	words := map[string]int{"empty": 0, "caution": 10, "low": 20, "good": 60, "full": 100}
 	for level := 0; level <= 100; level += 10 {
 		for _, c := range []string{"", "-charging"} {
@@ -273,6 +279,41 @@ func names(known map[string][]part) (map[string]name, error) {
 		}
 	}
 	return out, nil
+}
+
+// find is how KDE looks for an icon inside one theme: the name itself, then ever shorter names. Only
+// when a theme has none of them, the ones it inherits are asked.
+func find(has func(string) bool, n string) string {
+	for !has(n) {
+		i := strings.LastIndexByte(n, '-')
+		if i < 0 {
+			return ""
+		}
+		n = n[:i]
+	}
+	return n
+}
+
+// split divides the names between the theme for everybody and the one with lines for all programs.
+// That one also repeats the longer names that one of its own would hide: preferences-system there must
+// not answer for preferences-system-time.
+func split(all map[string]name) (hale, lines map[string]name) {
+	hale, lines = map[string]name{}, map[string]name{}
+	for n, e := range all {
+		if e.line {
+			lines[n] = e
+		} else {
+			hale[n] = e
+		}
+	}
+	hides := func(n string) bool { return all[n].line }
+	for _, n := range slices.Sorted(maps.Keys(hale)) {
+		if e := hale[n]; find(hides, n) != "" {
+			e.first = n // a file of its own: what it links to may not be here
+			lines[n] = e
+		}
+	}
+	return hale, lines
 }
 
 // braces writes out every combination of a{b,c}d.

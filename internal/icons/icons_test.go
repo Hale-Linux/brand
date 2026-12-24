@@ -8,6 +8,7 @@ import (
 	"io"
 	"maps"
 	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
@@ -77,7 +78,7 @@ func TestFilesFollowTheScheme(t *testing.T) {
 	}
 }
 
-func lines(t *testing.T, path string) []string {
+func readLines(t *testing.T, path string) []string {
 	t.Helper()
 	f, err := os.Open(path)
 	if err != nil {
@@ -99,17 +100,102 @@ func lines(t *testing.T, path string) []string {
 	return out
 }
 
-// found is how KDE looks for an icon inside one theme: the name itself, then ever shorter names.
 func found(list map[string]name, n string) string {
-	for {
-		if _, ok := list[n]; ok {
-			return n
+	return find(func(n string) bool { _, ok := list[n]; return ok }, n)
+}
+
+// Whoever draws a program gives it a face; ours would hide it. Not even a shorter name may answer.
+func TestProgramsKeepTheirIcons(t *testing.T) {
+	_, all := load(t)
+	hale, lines := split(all)
+	breeze := readLines(t, "testdata/breeze-6.33.txt.gz")
+	shipped := readLines(t, "testdata/own-icons.txt")
+	count := 0
+	for n, e := range all {
+		if !e.line {
+			continue
 		}
-		i := strings.LastIndexByte(n, '-')
-		if i < 0 {
-			return ""
+		count++
+		if f := found(hale, n); f != "" {
+			t.Errorf("%s would show %s of Hale", n, f)
 		}
-		n = n[:i]
+		if lines[n].drawing == "" {
+			t.Errorf("Hale-line does not draw %s", n)
+		}
+		// Somebody has to have an icon for it.
+		if has, own := slices.Contains(breeze, n), slices.Contains(shipped, n); has == own {
+			t.Errorf("%s: in Breeze %v, in own-icons.txt %v; it has to be in one of them", n, has, own)
+		}
+	}
+	if count == 0 {
+		t.Error("no program of other people is known")
+	}
+	for _, n := range []string{"org.halelinux.Installer", "org.halelinux.center", "org.halelinux.Memo", "memo", "hale", "folder", "applications-other"} {
+		if _, ok := hale[n]; !ok {
+			t.Errorf("%s is Hale's own and missing", n)
+		}
+	}
+}
+
+// Hale-line comes first when it is chosen: what it answers for must be what was meant.
+func TestLinesHideNothingOfHale(t *testing.T) {
+	_, all := load(t)
+	hale, lines := split(all)
+	for n, e := range hale {
+		if f := found(lines, n); f != "" && lines[f].drawing != e.drawing {
+			t.Errorf("Hale-line shows %s for %s", f, n)
+		}
+	}
+	for n, e := range lines {
+		if lines[e.first].drawing != e.drawing {
+			t.Errorf("%s links to %s, which Hale-line does not have", n, e.first)
+		}
+	}
+	for n, e := range hale {
+		if hale[e.first].drawing != e.drawing {
+			t.Errorf("%s links to %s, which Hale does not have", n, e.first)
+		}
+	}
+}
+
+// Every size and scale that index.theme names is there, every link leads to a file, and a theme does
+// not name a directory twice.
+func TestFilesAreWhereTheIndexSays(t *testing.T) {
+	dir := t.TempDir()
+	if err := Generate(dir); err != nil {
+		t.Fatal(err)
+	}
+	for _, theme := range Themes() {
+		root := filepath.Join(dir, theme.Name)
+		b, err := os.ReadFile(filepath.Join(root, "index.theme"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		dirs := map[string]bool{}
+		for _, l := range strings.Split(string(b), "\n") {
+			key, v, _ := strings.Cut(l, "=")
+			if key != "Directories" && key != "ScaledDirectories" {
+				continue
+			}
+			for _, d := range strings.Split(v, ",") {
+				if dirs[d] {
+					t.Errorf("%s names %s twice", theme.Name, d)
+				}
+				dirs[d] = true
+				files, err := os.ReadDir(filepath.Join(root, d))
+				if err != nil || len(files) == 0 {
+					t.Errorf("%s: %s is empty: %v", theme.Name, d, err)
+				}
+				for _, f := range files {
+					if i, err := os.Stat(filepath.Join(root, d, f.Name())); err != nil || i.Size() == 0 {
+						t.Errorf("%s: %s/%s leads nowhere", theme.Name, d, f.Name())
+					}
+				}
+			}
+		}
+		if len(dirs) == 0 || len(dirs)%(3*len(sizes)) != 0 {
+			t.Errorf("%s has %d directories", theme.Name, len(dirs))
+		}
 	}
 }
 
@@ -117,9 +203,10 @@ func found(list map[string]name, n string) string {
 // testdata/asked.txt holds the names found in the sources of Plasma 6.8.4.
 func TestPlasmaGetsItsIcons(t *testing.T) {
 	_, list := load(t)
-	left := lines(t, "testdata/left-to-breeze.txt")
-	for _, n := range lines(t, "testdata/asked.txt") {
-		has, meant := found(list, n) != "", slices.Contains(left, n)
+	hale, _ := split(list)
+	left := readLines(t, "testdata/left-to-breeze.txt")
+	for _, n := range readLines(t, "testdata/asked.txt") {
+		has, meant := found(hale, n) != "" || list[n].line, slices.Contains(left, n)
 		if !has && !meant {
 			t.Errorf("%s is asked for and not drawn", n)
 		}
@@ -134,12 +221,12 @@ func TestPlasmaGetsItsIcons(t *testing.T) {
 func TestHiddenNamesAreReviewed(t *testing.T) {
 	_, list := load(t)
 	hidden := map[string]bool{}
-	for _, n := range lines(t, "testdata/breeze-6.33.txt.gz") {
+	for _, n := range readLines(t, "testdata/breeze-6.33.txt.gz") {
 		if f := found(list, n); f != "" && f != n {
 			hidden[n] = true
 		}
 	}
-	known := lines(t, "testdata/hidden.txt")
+	known := readLines(t, "testdata/hidden.txt")
 	if os.Getenv("UPDATE") != "" {
 		b := []byte("# Names of Breeze 6.33 that a shorter name of Hale answers for. UPDATE=1 go test rewrites this list.\n" + strings.Join(slices.Sorted(maps.Keys(hidden)), "\n") + "\n")
 		if err := os.WriteFile("testdata/hidden.txt", b, 0o644); err != nil {
