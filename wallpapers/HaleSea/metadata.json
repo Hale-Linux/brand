@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Hale"
+            }
+        ],
+        "Id": "HaleSea",
+        "Name": "Hale, horizon",
+        "Name[tr]": "Hale, ufuk"
+    }
+}

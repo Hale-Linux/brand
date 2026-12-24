@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Hale"
+            }
+        ],
+        "Id": "HaleEclipse",
+        "Name": "Hale, eclipse",
+        "Name[tr]": "Hale, tutulma"
+    }
+}
