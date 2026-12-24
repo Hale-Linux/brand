@@ -31,17 +31,34 @@ var Sizes = [][2]int{
 	{1080, 1920}, {1200, 1920}, {1440, 2560}, {2160, 3840}, // upright
 }
 
+// lookSizes are enough for the further pictures, which are larger files: one for each shape of screen.
+var lookSizes = [][2]int{{1920, 1080}, {3840, 2160}, {2880, 1800}, {2880, 1920}, {3440, 1440}, {1440, 2560}}
+
 // Package is one KDE wallpaper package.
 type Package struct {
 	ID       string
 	Name, TR string
 	Ring     bool
+	Look     sky.Look
+}
+
+// Sizes returns the sizes this package comes in.
+func (p Package) Sizes() [][2]int {
+	if p.Look != "" {
+		return lookSizes
+	}
+	return Sizes
 }
 
 // Packages lists them: Hale is the default of the desktop.
 var Packages = []Package{
-	{"Hale", "Hale", "Hale", true},
-	{"HaleSky", "Hale, sky without the ring", "Hale, halkasız gökyüzü", false},
+	{"Hale", "Hale", "Hale", true, ""},
+	{"HaleSky", "Hale, sky without the ring", "Hale, halkasız gökyüzü", false, ""},
+	{"HaleEclipse", "Hale, eclipse", "Hale, tutulma", true, sky.Eclipse},
+	{"HaleSea", "Hale, horizon", "Hale, ufuk", true, sky.Sea},
+	{"HaleRidges", "Hale, ridges", "Hale, sırtlar", true, sky.Ridges},
+	{"HaleTrails", "Hale, star trails", "Hale, yıldız izi", true, sky.Trails},
+	{"HaleFrost", "Hale, frost", "Hale, ayaz", true, sky.Frost},
 }
 
 func (p Package) metadata() ([]byte, error) {
@@ -61,10 +78,10 @@ type picture struct {
 
 func pictures() (out []picture) {
 	for _, p := range Packages {
-		for _, s := range Sizes {
+		for _, s := range p.Sizes() {
 			for _, m := range []sky.Mood{sky.Night, sky.Day} {
 				dir := map[sky.Mood]string{sky.Night: "images_dark", sky.Day: "images"}[m]
-				out = append(out, picture{fmt.Sprintf("%s/contents/%s/%dx%d.jxl", p.ID, dir, s[0], s[1]), sky.Scene{W: s[0], H: s[1], Mood: m, Ring: p.Ring}})
+				out = append(out, picture{fmt.Sprintf("%s/contents/%s/%dx%d.jxl", p.ID, dir, s[0], s[1]), sky.Scene{W: s[0], H: s[1], Mood: m, Ring: p.Ring, Look: p.Look}})
 			}
 		}
 	}
@@ -141,7 +158,11 @@ func encode(s sky.Scene) ([]byte, error) {
 	if err := f.Close(); err != nil {
 		return nil, err
 	}
-	if msg, err := exec.Command("cjxl", in, out, "-d", "0.3", "-e", "8", "--override_bitdepth=8").CombinedOutput(); err != nil {
+	distance := "0.3"
+	if s.Look != "" {
+		distance = "0.7" // stars and rock hide more than an empty sky
+	}
+	if msg, err := exec.Command("cjxl", in, out, "-d", distance, "-e", "8", "--override_bitdepth=8").CombinedOutput(); err != nil {
 		return nil, fmt.Errorf("cjxl: %w: %s", err, msg)
 	}
 	return os.ReadFile(out)

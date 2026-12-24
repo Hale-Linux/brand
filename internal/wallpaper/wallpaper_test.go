@@ -36,11 +36,15 @@ func TestPackages(t *testing.T) {
 		}
 		for _, d := range []string{"images", "images_dark"} {
 			e, err := os.ReadDir(dir + "/" + p.ID + "/contents/" + d)
-			if err != nil || len(e) != len(Sizes) {
-				t.Errorf("%s/%s has %d pictures, wanted %d (%v)", p.ID, d, len(e), len(Sizes), err)
+			if err != nil || len(e) != len(p.Sizes()) {
+				t.Errorf("%s/%s has %d pictures, wanted %d (%v)", p.ID, d, len(e), len(p.Sizes()), err)
+			}
+			limit := int64(200 << 10)
+			if p.Look != "" {
+				limit = 900 << 10
 			}
 			for _, f := range e {
-				if i, err := f.Info(); err != nil || i.Size() > 200<<10 {
+				if i, err := f.Info(); err != nil || i.Size() > limit {
 					t.Errorf("%s is too large (%v)", f.Name(), err)
 				}
 			}

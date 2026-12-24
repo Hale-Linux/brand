@@ -20,6 +20,7 @@ else here is made from it by one Go program, `hale-brand`.
 | `icons/Hale`, `icons/Hale-dark`              | icon themes for day and night, on top of Breeze             |
 | `sounds/Hale`                                | sound theme                                                 |
 | `wallpapers/Hale`, `wallpapers/HaleSky`      | wallpapers with a day and a night version; the second without the ring |
+| `wallpapers/Hale{Eclipse,Sea,Ridges,Trails,Frost}` | five more pictures to choose from, each by night and by day |
 | `fonts/schibsted-grotesk`                    | the font of the headings                                    |
 
 Go programs can import `brand` (tokens, contrast), `brand/ring` (the ring in all its states),

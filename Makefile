@@ -37,7 +37,7 @@ install:
 	install -m 644 logo/png/hale-ivory-128.png $(share)/pixmaps/system-logo-white.png
 	install -d $(share)/wallpapers $(share)/icons $(share)/sounds
 	cp -r --no-preserve=ownership sounds/Hale $(share)/sounds/
-	cp -r --no-preserve=ownership wallpapers/Hale wallpapers/HaleSky $(share)/wallpapers/
+	cp -r --no-preserve=ownership $(wildcard wallpapers/Hale*) $(share)/wallpapers/
 	cp -r --no-preserve=ownership build/icons/Hale build/icons/Hale-dark $(share)/icons/
 
 clean:
