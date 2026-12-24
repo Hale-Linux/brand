@@ -31,7 +31,8 @@ func GenerateSheets(dir string) error {
 	return d.Close()
 }
 
-// Sheet shows every drawing once, at 48, 22 and 16 pixels, under the first name it has.
+// Sheet shows every drawing once, at 48, 22 and 16 pixels, under the first name it has. What Hale-line
+// has from Hale is on the sheet of Hale.
 func (t Theme) Sheet() (*image.NRGBA, error) {
 	all, err := drawings()
 	if err != nil {
@@ -47,7 +48,7 @@ func (t Theme) Sheet() (*image.NRGBA, error) {
 	order := []string{"Status", "Devices", "Places", "MimeTypes", "Applications", "Actions", "Categories", "Emblems"}
 	for _, context := range order {
 		for _, n := range slices.Sorted(maps.Keys(list)) {
-			if e := list[n]; e.context == context && e.first == n && !shown[e.drawing] {
+			if e := list[n]; e.context == context && e.first == n && e.line == t.lines && !shown[e.drawing] {
 				shown[e.drawing] = true
 				groups[context] = append(groups[context], n)
 			}

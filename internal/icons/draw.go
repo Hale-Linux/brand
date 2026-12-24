@@ -295,22 +295,13 @@ func find(has func(string) bool, n string) string {
 }
 
 // split divides the names between the theme for everybody and the one with lines for all programs.
-// That one also repeats the longer names that one of its own would hide: preferences-system there must
-// not answer for preferences-system-time.
+// That one holds Hale's names as well: what it inherits is asked too late. For edit-copy-symbolic KDE
+// takes the file of that name from Breeze, further down, before it tries edit-copy in Hale.
 func split(all map[string]name) (hale, lines map[string]name) {
-	hale, lines = map[string]name{}, map[string]name{}
+	hale, lines = map[string]name{}, maps.Clone(all)
 	for n, e := range all {
-		if e.line {
-			lines[n] = e
-		} else {
+		if !e.line {
 			hale[n] = e
-		}
-	}
-	hides := func(n string) bool { return all[n].line }
-	for _, n := range slices.Sorted(maps.Keys(hale)) {
-		if e := hale[n]; find(hides, n) != "" {
-			e.first = n // a file of its own: what it links to may not be here
-			lines[n] = e
 		}
 	}
 	return hale, lines

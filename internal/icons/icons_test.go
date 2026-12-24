@@ -142,8 +142,9 @@ func TestLinesHideNothingOfHale(t *testing.T) {
 	_, all := load(t)
 	hale, lines := split(all)
 	for n, e := range hale {
-		if f := found(lines, n); f != "" && lines[f].drawing != e.drawing {
-			t.Errorf("Hale-line shows %s for %s", f, n)
+		// Left to what it inherits, Breeze would answer for the names that end in -symbolic.
+		if lines[n].drawing != e.drawing {
+			t.Errorf("Hale-line shows %s for %s", lines[n].drawing, n)
 		}
 	}
 	for n, e := range lines {

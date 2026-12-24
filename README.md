@@ -81,8 +81,9 @@ drawings are in `internal/icons/*.txt`, one line each; `sheets/` shows them all.
 Programs of other people keep the icon their makers gave them: `Hale` and `Hale-dark` have none for
 them, so the one of the program or of Breeze is shown. They draw places, files, devices, actions,
 states, settings, the parts of the desktop and Hale's own programs. Whoever wants lines everywhere
-chooses `Hale-line` or `Hale-line-dark`; these hold only the programs of others (`[Lines]` in
-`names.txt`) and take everything else from the normal ones. KDE also tries shorter names inside a theme
+chooses `Hale-line` or `Hale-line-dark`; these add the programs of others (`[Lines]` in `names.txt`)
+to all that the normal ones hold. They cannot inherit it: for `edit-copy-symbolic` KDE would take the
+file of that name from Breeze before it tries `edit-copy` in `Hale`. KDE also tries shorter names inside a theme
 before it asks the next one, so `preferences-system` would answer for `preferences-system-time`; the
 tests see to it that neither pair hides an icon this way and that each program has an icon somewhere.
 
