@@ -30,8 +30,11 @@ Go programs can import `brand` (tokens, contrast), `brand/ring` (the ring in all
 
 ## The five rules
 
-1. **One line.** A horizontal line, the horizon, carries what is active. The ring rests on it.
-   The command field, the running apps, an open sheet and the main action of a page stand on it.
+1. **One line.** What has the whole screen for itself (installer, login, lock screen, the question for
+   the password) has a horizontal line, the horizon. The ring rests on it, the main action of the page
+   stands on it, and sheets rise from it. On the desktop the strip is that line: everything on it has
+   its middle at one height, and a short mark below an app says that it is open. There a sheet lies
+   free, 8 px from the strip and from the edges of the screen.
 2. **Weight speaks.** Thin is at rest, heavy has the focus or is working, a gap waits for you,
    a break has failed. This holds for the ring and for every line.
 3. **Ring and word together.** The ring never appears as a state without its word:
@@ -43,17 +46,23 @@ Go programs can import `brand` (tokens, contrast), `brand/ring` (the ring in all
    | `waiting` | open: one clean 60° gap, facing up and right (−40°)     | Onayını bekliyor | Waiting for you  |
    | `failed`  | cut at −18°, the halves slipped past each other         | Olmadı           | Didn't work      |
 
-4. **Coloured text can be clicked, boxed text is a key on the keyboard.** A box is never a button.
-   The one main action of a page is a filled block (`action` / `onAction`) standing on the line.
-5. **One radius: 5.** Rings are circles, everything else has that corner. No pills, no cards inside
-   cards, no shadow except under windows and sheets, no gradient except in the sky.
+4. **What can be pressed says so.** Among words it is coloured text. A button has a ground: a faint one
+   on the desktop, a thin frame in windows. The one main action of a page is a filled block (`action` /
+   `onAction`), round on all sides, or standing on the horizon where there is one. A box with a heavy
+   lower edge is a key on the keyboard, never a button.
+5. **The larger, the rounder.** Rings are circles. A key, a tick box and a small picture have the corner
+   `radius`, 5. What can be pressed has 8 in windows and 10 on the desktop, a sheet of the desktop 14.
+   These follow when a person's design changes `radius`; with 0 nothing has round corners. What stands
+   on the horizon is round at the top only. No cards inside cards, no shadow except under windows and
+   sheets, no gradient except in the sky, in light along a line, and behind the words of a strip one can
+   see through.
 
 ## Night and day
 
 There is one layout and two moods. Night is the default: a dark sky, an ivory ring lit unevenly by
-thin cloud, like an eclipse. Day is a pale morning sky with a bronze ring. The desktop changes with
-the time of day; a user can fix either one. Text must reach 4.5:1 and rings 3:1 against what is
-behind them, in both.
+thin cloud, like an eclipse. Day is a pale morning sky with a bronze ring. It stays night until a
+person chooses day, or to have it change with the time of day: in the installer, or later in Hale
+Center. Text must reach 4.5:1 and rings 3:1 against what is behind them, in both.
 
 `approval` is a third palette used by exactly one screen: the one outside the desktop where a person
 approves what the assistant asked for. It is solid bronze so it can never be mistaken for a window.
@@ -95,9 +104,11 @@ levels are matched: 7 dB below KDE's own sounds, the volume step far below that.
 
 ## Motion
 
-Things move only to show a change: a sheet rises from the line (220 ms), the ring closes while a key
-is held (2 s), the heavy part travels while work is going on (3.6 s per turn). Nothing moves at rest,
-and nothing moves when the system asks for reduced motion.
+Things move only to show a change: a sheet rises from the horizon or comes a little way out of the
+strip (220 ms), the ring closes while a key is held (2 s), the heavy part travels while work is going on
+(3.6 s per turn; the great ring of the desktop takes eight times as long), and a light runs along the
+lower edge of the field meanwhile. Nothing moves at rest, and nothing moves when the system asks for
+reduced motion.
 
 ## Licence
 
