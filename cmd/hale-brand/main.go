@@ -1,6 +1,6 @@
 // Command hale-brand makes every picture and sound of the identity from tokens.json.
 //
-//	hale-brand build DIR              what can be made anywhere: icon themes and plain skies
+//	hale-brand build DIR              what can be made anywhere: icon themes, plain skies and pictures for people
 //	hale-brand generate [part...]     what is kept in the repository: logo, sheets, wallpapers, sounds
 //
 // Run it in the root of the repository; only files that changed are written. Wallpapers need cjxl,
@@ -14,6 +14,7 @@ import (
 	"slices"
 	"time"
 
+	"github.com/Hale-Linux/brand/internal/avatars"
 	"github.com/Hale-Linux/brand/internal/icons"
 	"github.com/Hale-Linux/brand/internal/logo"
 	"github.com/Hale-Linux/brand/internal/sounds"
@@ -36,6 +37,7 @@ var kept = []part{
 
 func built(dir string) []part {
 	return []part{
+		{"avatars", func() error { return avatars.Generate(filepath.Join(dir, "avatars")) }},
 		{"icons", func() error { return icons.Generate(filepath.Join(dir, "icons")) }},
 		{"sky", func() error { return wallpaper.GeneratePlain(filepath.Join(dir, "sky")) }},
 	}

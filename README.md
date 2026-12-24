@@ -16,6 +16,7 @@ else here is made from it by one Go program, `hale-brand`.
 | `hale/tokens.json`                           | the tokens                                                  |
 | `hale/logo/`                                 | mark, wordmark and both together as SVG; night, day, one colour |
 | `hale/sky/{night,day}.png`                   | the sky without the ring, for screens that draw their own   |
+| `hale/avatars/`                              | 16 pictures a person can choose for themselves, 512x512, and `index.json` with their order and names |
 | `icons/hicolor/…/hale.*`, `pixmaps/`         | the logo under the names desktops look for (`LOGO=hale`)    |
 | `icons/Hale`, `icons/Hale-dark`              | icon themes for day and night, on top of Breeze             |
 | `sounds/Hale`                                | sound theme                                                 |
