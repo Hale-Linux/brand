@@ -333,17 +333,13 @@ plasma-media-center
 plasma-mobile-phone
 plasma-nano
 preferences-desktop-cryptography
-preferences-desktop-gestures-screenedges
-preferences-desktop-gestures-touch
 preferences-desktop-launch-feedback
 preferences-desktop-menu-edit
-preferences-desktop-multimedia
 preferences-desktop-navigation
 preferences-desktop-thunderbolt
 preferences-security-apparmor
 preferences-security-kerberos
 preferences-system-backup
-preferences-system-disks
 preferences-system-linux
 preferences-system-network-dsl
 preferences-system-network-ethernet

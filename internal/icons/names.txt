@@ -177,7 +177,7 @@ globe: internet-services
 server: network-server server-database certificate-server repository network-server-database
 user: user-identity user 
 mail: mail-message mail-folder-inbox mail-folder-outbox mail-folder-sent
-hale: start-here-kde start-here-kde-plasma start-here distributor-logo distributor-logo-hale hale plasma kde kde-frameworks
+hale: start-here-kde start-here-kde-plasma start-here distributor-logo distributor-logo-hale hale plasma plasmashell kde kde-frameworks
 
 [MimeTypes]
 page: text-x-generic unknown application-octet-stream none
@@ -260,13 +260,15 @@ tag: applications-engineering
 sliders: preferences-desktop preferences-other settings-configure
 monitor: preferences-desktop-display preferences-desktop-display-randr preferences-desktop-display-color
 speaker-high: preferences-desktop-sound emblem-music
+fullscreen: preferences-desktop-gestures-screenedges
+app-music: preferences-desktop-multimedia
 bell: preferences-desktop-notification preferences-desktop-notification-bell
 keyboard: preferences-desktop-keyboard
 input-method: preferences-desktop-keyboard-layout preferences-desktop-input-method
 prompt: preferences-desktop-keyboard-shortcut configure-shortcuts
 mouse: preferences-desktop-mouse preferences-desktop-peripherals
 touchpad: preferences-desktop-touchpad
-tablet: preferences-desktop-touchscreen
+tablet: preferences-desktop-touchscreen preferences-desktop-gestures-touch
 tablet-pen: preferences-desktop-tablet
 gamepad: preferences-desktop-gaming
 pointer: preferences-desktop-cursors cursor-arrow
@@ -276,7 +278,7 @@ icons: preferences-desktop-icons
 palette: preferences-desktop-color color-management color-profile preferences-color
 brush: preferences-desktop-theme preferences-desktop-theme-global preferences-desktop-theme-applications draw-brush
 layers: preferences-desktop-plasma-theme preferences-desktop-plasma
-window: preferences-desktop-theme-windowdecorations preferences-system-windows preferences-system-windows-actions window
+window: preferences-desktop-theme-windowdecorations preferences-system-windows preferences-system-windows-actions window kwin
 app-pictures: preferences-desktop-wallpaper
 history: preferences-system-time player-time
 person-round: preferences-desktop-accessibility accessibility
@@ -296,10 +298,13 @@ bluetooth: preferences-system-bluetooth preferences-system-bluetooth-activated p
 globe: preferences-system-network preferences-system-network-proxy preferences-system-network-sharing
 battery-080: preferences-system-power-management preferences-system-power
 printer: preferences-devices-printer
+drive: preferences-system-disks
+processor: preferences-devices-cpu
 shield: preferences-security security preferences-system-privacy
 shield-ok: preferences-security-firewall
 power: preferences-system-session-services preferences-system-splash preferences-system-startup
 moon: preferences-desktop-display-nightcolor
+day-night: lighttable
 chart: preferences-desktop-feedback
 
 [Emblems]
@@ -389,7 +394,7 @@ restore: window-restore
 window-new: window-new tab-new
 above: window-keep-above
 below: window-keep-below
-pin: window-pin pin
+pin: window-pin pin view-pin
 pin-off: window-unpin unpin
 windows: view-group preferences-system-windows-effect-presentwindows
 icons: view-list-icons
