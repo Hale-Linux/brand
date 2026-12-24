@@ -154,7 +154,6 @@ folder-godot
 folder-language
 folder-mac
 folder-mail
-folder-open-recent
 folder-rpm
 folder-sign
 folder-snap
@@ -433,6 +432,8 @@ tag-places
 tag-properties
 tag-recents
 tag-reset
+text-field-framed
+text-field-frameless
 text-x-java-source
 transform-crop-and-resize
 transform-move-horizontal

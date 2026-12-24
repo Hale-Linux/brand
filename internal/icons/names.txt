@@ -340,7 +340,7 @@ help: help-about help-contents help-whatsthis help-contextual documentation
 bug: tools-report-bug
 page-new: document-new window-new-document
 open: document-open document-open-remote gtk-open
-history: document-open-recent view-history clock-applet
+history: document-open-recent folder-open-recent view-history clock-applet
 pencil: document-edit edit-entry entry-edit story-editor draw-freehand
 page-edit: document-edit-sign document-edit-sign-encrypt document-sign
 page-info: document-properties gtk-properties
@@ -362,6 +362,7 @@ rename: edit-rename
 trash: edit-delete delete entry-delete edit-delete-remove edit-delete-shred trash-empty edittrash list-remove-all bookmark-remove archive-remove
 backspace: edit-clear edit-clear-all edit-clear-history edit-clear-list edit-clear-locationbar-ltr edit-clear-locationbar-rtl gtk-clear
 select-all: edit-select-all
+text-cursor: edit-select-text text-field
 forbidden: edit-none edit-select-none
 left: go-previous go-previous-view draw-arrow-back arrow-left-single
 right: go-next go-next-view arrow-right-single
